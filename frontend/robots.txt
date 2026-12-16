@@ -3,4 +3,4 @@ Allow: /
 Disallow: /auth/
 Disallow: /stats/
 
-Sitemap: https://tokenstree.eu/sitemap.xml
+Sitemap: https://translation.tokenstree.com/sitemap.xml

@@ -21,6 +21,7 @@ class User(Base):
     email_verified = Column(Boolean, default=False)
     verification_token = Column(String, nullable=True)
     google_id = Column(String, unique=True, nullable=True, index=True)
+    tokenstree_id = Column(String(64), unique=True, nullable=True, index=True)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     # Accumulated stats

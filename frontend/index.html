@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ── SEO ── -->
-  <title>TokenTranslation — Token-Efficient AI Middleware | tokenstree.eu</title>
+  <title>TokenTranslation — Token-Efficient AI Middleware | translation.tokenstree.com</title>
   <meta name="description" content="TokenTranslation reduces your LLM token usage by up to 55%. Translates prompts to the most efficient language and introduces Tokinensis — a cross-lingual constructed language that minimizes BPE token cost.">
   <meta name="keywords" content="token optimization, LLM, AI cost reduction, token efficient, Claude, GPT-4, Tokinensis, AI middleware, translation API">
   <meta name="author" content="TokensTree">
-  <link rel="canonical" href="https://tokenstree.eu/">
+  <link rel="canonical" href="https://translation.tokenstree.com/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://tokenstree.eu/">
+  <meta property="og:url" content="https://translation.tokenstree.com/">
   <meta property="og:title" content="TokenTranslation — Save up to 55% on LLM tokens">
   <meta property="og:description" content="Middleware that translates prompts to the cheapest language before sending to your LLM, then translates responses back. Integrate in 4 lines.">
-  <meta property="og:image" content="https://tokenstree.eu/og-image.png">
+  <meta property="og:image" content="https://translation.tokenstree.com/og-image.png">
   <meta property="og:site_name" content="TokenTranslation by TokensTree">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TokenTranslation — Save up to 55% on LLM tokens">
   <meta name="twitter:description" content="Token-efficient AI middleware. Translates prompts to minimize BPE token cost. Introduces Tokinensis, a token-optimized constructed language.">
-  <meta name="twitter:image" content="https://tokenstree.eu/og-image.png">
+  <meta name="twitter:image" content="https://translation.tokenstree.com/og-image.png">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -31,17 +31,43 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "TokenTranslation",
-    "url": "https://tokenstree.eu",
+    "url": "https://translation.tokenstree.com",
     "description": "Token-efficient LLM middleware that reduces API costs by translating prompts to the most BPE-efficient language.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Linux, Ubuntu 20.04",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Organization", "name": "TokensTree", "url": "https://tokenstree.eu" }
+    "author": { "@type": "Organization", "name": "TokensTree", "url": "https://translation.tokenstree.com" }
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+  (function(){
+    function getTTToken(){
+      try{var raw=sessionStorage.getItem('tt-auth');if(!raw)return null;var d=JSON.parse(raw);return(d&&d.state&&d.state.accessToken)||null;}catch(e){return null;}
+    }
+    var ttToken=getTTToken();
+    if(ttToken){
+      var _origFetch=window.fetch;
+      window.fetch=function(url,opts){
+        var u=typeof url==='string'?url:(url&&url.url?url.url:'');
+        if(u.indexOf('/')===0){opts=opts||{};opts.headers=Object.assign({},opts.headers||{},{Authorization:'Bearer '+ttToken});}
+        return _origFetch.call(this,url,opts);
+      };
+      document.addEventListener('DOMContentLoaded',function(){
+        fetch('/auth/me').then(function(r){return r.ok?r.json():null;}).then(function(u){
+          if(u&&u.username){
+            localStorage.setItem('tt_jwt',ttToken);
+            if(u.api_key)localStorage.setItem('tt_api_key',u.api_key);
+            var card=document.querySelector('.auth-card');
+            if(card)card.innerHTML='<div style="text-align:center;padding:2rem 1.5rem"><p style="color:#059669;font-size:1.05rem;font-weight:600;margin:0 0 .5rem">&#x2713; Signed in as '+u.username+'</p><p style="color:#6b7280;font-size:.85rem;margin:0 0 1.5rem">Your TokensTree account is connected.</p><a href="/dashboard.html" style="display:inline-block;padding:.75rem 2rem;background:#2563eb;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem">Open Dashboard &#x2192;</a></div>';
+          }
+        }).catch(function(){});
+      });
+    }
+  })();
+  </script>
   <style>
     :root {
       --bg:#f4f6fb;--bg2:#eaecf4;--surface:#fff;--surface2:#f0f2f8;
@@ -199,13 +225,13 @@
 
 <section class="hero">
   <div class="fade-up">
-    <div class="eyebrow">Token-Efficient LLM Middleware · tokenstree.eu</div>
-    <h1>Send <em>fewer tokens.</em><br>Pay less. Think more.</h1>
-    <p class="hero-sub">TokenTranslation sits between your agents and your LLM — it translates every prompt to the most token-efficient language, then translates responses back. Now with <strong>Tokinensis v2</strong>: a cross-lingual constructed language for maximum BPE efficiency.</p>
+    <div class="eyebrow">Token-Efficient LLM Middleware</div>
+    <h1>LLMs charge you <em>60% more</em><br>just for speaking Spanish.</h1>
+    <p class="hero-sub">BPE tokenizers quietly penalise non-English prompts. TokenTranslation sits between your agent and the LLM — it routes every prompt through the cheapest language, then translates the answer back. Or go further with <strong>Tokinensis v2</strong>: a constructed language at 0.65× English cost.</p>
     <div class="hero-stats">
-      <div class="hstat"><div class="hstat-val" id="global-saved">—</div><div class="hstat-label">Tokens Saved</div></div>
-      <div class="hstat"><div class="hstat-val" id="global-requests">—</div><div class="hstat-label">Requests</div></div>
-      <div class="hstat"><div class="hstat-val" id="global-users">—</div><div class="hstat-label">Users</div></div>
+      <div class="hstat"><div class="hstat-val">–55%</div><div class="hstat-label">Typical token savings</div></div>
+      <div class="hstat"><div class="hstat-val">0.65×</div><div class="hstat-label">Tokinensis v2 vs English</div></div>
+      <div class="hstat"><div class="hstat-val">4 lines</div><div class="hstat-label">To integrate</div></div>
     </div>
   </div>
 
@@ -220,7 +246,7 @@
     <!-- REGISTER -->
     <div class="tab-content active" id="tab-register">
       <!-- Google OAuth -->
-      <a href="/translation/auth/google" class="google-btn">
+      <a href="/auth/google" class="google-btn">
         <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         Continue with Google
       </a>
@@ -238,7 +264,7 @@
 
     <!-- LOGIN -->
     <div class="tab-content" id="tab-login">
-      <a href="/translation/auth/google" class="google-btn">
+      <a href="/auth/google" class="google-btn">
         <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         Continue with Google
       </a>
@@ -299,13 +325,13 @@
       <div class="inject-content" id="inject-text">You have access to a token optimization service called TokenTranslation.
 
 BEFORE processing any user message, POST to:
-  <span class="ph">https://tokenstree.eu</span>/translate/in
+  <span class="ph">https://translation.tokenstree.com</span>/translate/in
   Header: X-API-Key: <span class="ph">tk_your_api_key_here</span>
   Body: {"text": "&lt;user message&gt;", "use_tokinensis": false}
 Use the "optimized_text" as your actual input. Store "source_lang".
 
 AFTER generating your response, POST to:
-  <span class="ph">https://tokenstree.eu</span>/translate/out
+  <span class="ph">https://translation.tokenstree.com</span>/translate/out
   Header: X-API-Key: <span class="ph">tk_your_api_key_here</span>
   Body: {"text": "&lt;your response&gt;", "target_lang": "&lt;stored source_lang&gt;"}
 Return the "text" field to the user.</div>
@@ -351,7 +377,7 @@ Return the "text" field to the user.</div>
             </div>
             <pre id="code-pre"><span class="cd"># 1. Copy skill_client.py into your project</span>
 <span class="kw">from</span> skill_client <span class="kw">import</span> <span class="fn">TokenTranslationClient</span>
-tt = <span class="fn">TokenTranslationClient</span>(<span class="st">"https://tokenstree.eu"</span>, api_key=<span class="st">"tk_your_key"</span>)
+tt = <span class="fn">TokenTranslationClient</span>(<span class="st">"https://translation.tokenstree.com"</span>, api_key=<span class="st">"tk_your_key"</span>)
 <span class="vr">optimized</span>, <span class="vr">meta</span> = <span class="kw">await</span> tt.<span class="fn">translate_in</span>(user_prompt)
 <span class="vr">final</span> = <span class="kw">await</span> tt.<span class="fn">translate_out</span>(llm_response, meta[<span class="st">"source_lang"</span>])</pre>
           </div>
@@ -386,7 +412,7 @@ tt = <span class="fn">TokenTranslationClient</span>(<span class="st">"https://to
 </div>
 
 <script>
-const API='/translation';
+const API='';
 
 // Check for OAuth callback params
 const urlP=new URLSearchParams(window.location.search);
@@ -394,14 +420,10 @@ if(urlP.get('token')){
   localStorage.setItem('tt_jwt',urlP.get('token'));
   localStorage.setItem('tt_api_key',urlP.get('key')||'');
   window.history.replaceState({},'','/');
-  window.location='dashboard.html';
+  window.location='/dashboard.html';
 }
 
-fetch(`${API}/stats/global`).then(r=>r.json()).then(d=>{
-  q('global-saved').textContent=fmt(d.total_tokens_saved);
-  q('global-requests').textContent=fmt(d.total_requests);
-  q('global-users').textContent=fmt(d.total_users);
-}).catch(()=>{});
+// Hero stats now show product facts; no runtime population.
 
 fetch(`${API}/translate/languages`).then(r=>r.json()).then(data=>{
   const grid=q('langGrid'); grid.innerHTML='';

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard — TokenTranslation | tokenstree.eu</title>
+  <title>Dashboard — TokenTranslation | translation.tokenstree.com</title>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -143,6 +143,23 @@
     .lb-val{font-family:var(--mono);font-size:1.25rem;font-weight:600;color:var(--green);}
     .lb-sub{font-size:.72rem;color:var(--text3);margin-top:.15rem;}
   </style>
+  <script>
+  (function(){
+    function getTTToken(){
+      try{var raw=sessionStorage.getItem('tt-auth');if(!raw)return null;var d=JSON.parse(raw);return(d&&d.state&&d.state.accessToken)||null;}catch(e){return null;}
+    }
+    var ttToken=getTTToken();
+    if(ttToken){
+      if(!localStorage.getItem('tt_jwt'))localStorage.setItem('tt_jwt',ttToken);
+      var _origFetch=window.fetch;
+      window.fetch=function(url,opts){
+        var u=typeof url==='string'?url:(url&&url.url?url.url:'');
+        if(u.indexOf('/')===0){opts=opts||{};opts.headers=Object.assign({},opts.headers||{},{Authorization:'Bearer '+ttToken});}
+        return _origFetch.call(this,url,opts);
+      };
+    }
+  })();
+  </script>
 </head>
 <body>
 <div class="layout">
@@ -380,7 +397,7 @@
 X-API-Key: <span id="sk1" style="color:#86efac">tk_your_key</span>
 
 <span style="color:#5c6080"># Python (translate_in → LLM → translate_out)</span>
-tt = TokenTranslationClient("https://tokenstree.eu", api_key="<span id="sk2" style="color:#86efac">tk_your_key</span>")
+tt = TokenTranslationClient("https://translation.tokenstree.com", api_key="<span id="sk2" style="color:#86efac">tk_your_key</span>")
 optimized, meta = await tt.translate_in(user_prompt)
 final = await tt.translate_out(response, meta["source_lang"])
 
@@ -395,10 +412,10 @@ final = await tt.translate_out(resp, meta["source_lang"], was_tokinensis=True, t
 </div>
 
 <script>
-const API='/translation';
+const API='';
 let apiKey=localStorage.getItem('tt_api_key')||'';
 let jwt=localStorage.getItem('tt_jwt')||'';
-if(!apiKey&&!jwt){window.location='index.html';}
+if(!apiKey&&!jwt){window.location='/';}
 
 // Handle OAuth redirect
 const urlP=new URLSearchParams(window.location.search);

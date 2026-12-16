@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     # Security
     secret_key: str = "CHANGE_ME_IN_PRODUCTION_USE_openssl_rand_hex_32"
     algorithm: str = "HS256"
+    tt_jwt_secret: str = ""  # clave JWT de TokensTree para el SSO (TT_JWT_SECRET)
     access_token_expire_minutes: int = 60 * 24 * 30  # 30 days
 
     # Database

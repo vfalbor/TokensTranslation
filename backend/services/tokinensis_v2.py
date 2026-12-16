@@ -202,6 +202,25 @@ def _detect_script(text: str) -> str:
     return "en"
 
 
+
+def _smart_keep(word: str, glossary: list) -> str:
+    """Keep word as-is unless truncation provably reduces BPE tokens.
+    Common English words (account, return, trying, details, ...) tokenize
+    to 1 BPE token; truncating them to 4 chars often yields 2 tokens
+    (e.g. 'acco' -> ['acc','o']), making things WORSE. Only truncate when
+    it measurably reduces token count."""
+    if len(word) <= 4:
+        return word
+    orig_tokens = count_tokens(word)
+    if orig_tokens <= 1:
+        return word
+    trunc = word[:4]
+    if count_tokens(trunc) < orig_tokens:
+        glossary.append(f"{word}→{trunc}")
+        return trunc
+    return word
+
+
 def _encode_latin(text: str, lang: str) -> Tuple[str, list]:
     """Encode Latin-script text (EN or ES) to Tokinensis v2."""
     lookup = _ES_TO_ROOT if lang == "es" else _EN_TO_ROOT
@@ -221,11 +240,8 @@ def _encode_latin(text: str, lang: str) -> Tuple[str, list]:
             if root != clean:
                 glossary.append(f"{clean}→{root}")
             output.append(root)
-        elif len(clean) <= 4:
-            output.append(clean)  # already short enough
-        elif len(clean) > 4:
-            output.append(clean[:4])  # truncate to 4 chars
-            glossary.append(f"{clean}→{clean[:4]}")
+        else:
+            output.append(_smart_keep(clean, glossary))
 
     return " ".join(output), glossary
 
@@ -306,6 +322,10 @@ def encode(text: str) -> Tuple[str, int, int, list, str]:
     encoded = re.sub(r'\s([.?!,;:])', r'\1', encoded)
 
     optimized_tokens = count_tokens(encoded)
+    # Safety guard: if encoding didn't reduce tokens, return original unchanged.
+    # Prevents negative savings on short inputs or already-optimal text.
+    if optimized_tokens >= original_tokens:
+        return text, original_tokens, original_tokens, [], lang
     return encoded, original_tokens, optimized_tokens, glossary, lang
 
 
